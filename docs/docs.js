@@ -14,9 +14,11 @@ byId('file').onchange=async e=>{
   try{
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')
     const server=/\.exe$/i.test(file.name)
-    const release=await data(server?'-Server/releases/tags/v0.3.0-beta.2':'-Client/releases/tags/v0.3.0-beta.1')
+    const versions=server?['-Server/releases/tags/v0.3.0-beta.2']:['-Client/releases/tags/v0.3.0-beta.2','-Client/releases/tags/v0.3.0-beta.1']
+    const releases=await Promise.all(versions.map(path=>data(path)))
     if(file!==e.target.files[0])return
-    const asset=release.assets.find(a=>a.name.endsWith(server?'.exe':'.zip'))
+    const assets=releases.flatMap(r=>r.assets).filter(a=>a.name.endsWith(server?'.exe':'.zip'))
+    const asset=assets.find(a=>a.digest==='sha256:'+hash) || assets[0]
     if(!asset?.digest)throw Error()
     status.textContent=(asset.digest==='sha256:'+hash?'Совпадает с '+asset.name:'Файл отличается от релиза. Не запускайте его.')+' · SHA-256 '+hash
   }catch{if(file===e.target.files[0])status.textContent='Проверка недоступна. Сверьте SHA-256 на странице релиза.'}

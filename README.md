@@ -1,32 +1,39 @@
-![HyperPanel · управление Hyper-V с Mac](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/hero.png)
+![HyperPanel · управление Hyper-V с Windows и Mac](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/main-hero.png)
 
 <p align="center"><a href="https://artyommedved.github.io/HyperPanel/"><b>Документация</b></a>　·　<a href="https://artyommedved.github.io/HyperPanel/#trust">Проверить файл</a>　·　<a href="https://artyommedved.github.io/HyperPanel/#faq">Помощь</a>　·　<a href="https://artyommedved.github.io/HyperPanel/#activity">История звёзд ↗</a></p>
 
 <p align="center"><a href="https://github.com/ArtyomMedved/HyperPanel/commits/main"><img alt="Последний коммит" src="https://img.shields.io/github/last-commit/ArtyomMedved/HyperPanel?style=flat-square&color=75e5ce&label=commit"></a> <a href="https://github.com/ArtyomMedved/HyperPanel/stargazers"><img alt="Звёзды GitHub" src="https://img.shields.io/github/stars/ArtyomMedved/HyperPanel?style=flat-square&color=ffd08b&label=stars"></a> <a href="https://github.com/ArtyomMedved/HyperPanel/issues"><img alt="Открытые вопросы" src="https://img.shields.io/github/issues/ArtyomMedved/HyperPanel?style=flat-square&color=8ab8fc&label=issues"></a></p>
 
-Создайте ВМ на домашнем ПК, откройте консоль Ubuntu и проверьте свободную память с MacBook. Вычисления остаются на Windows. Для подключения оба компьютера должны быть в одной сети Tailscale под вашим аккаунтом.
+Создайте виртуальную машину на ПК с Hyper-V и управляйте ею с Windows или Mac через Tailscale.
 
-<a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.2/HyperPanel-Server-0.3.0-beta.2-Setup.exe"><img width="49%" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/download-win.png" alt="Скачать сервер Windows"></a> <a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip"><img width="49%" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/download-mac.png" alt="Скачать клиент macOS"></a>
+## 1. Установите сервер на ПК с Hyper-V
 
-| Что установить | Где установить | Версия |
-| --- | --- | --- |
-| **01　[HyperPanel-Server](https://github.com/ArtyomMedved/HyperPanel-Server)** | ПК с Windows 11 Pro x64 и Hyper-V | [β 2 · EXE](https://github.com/ArtyomMedved/HyperPanel-Server/releases/tag/v0.3.0-beta.2) |
-| **02　[HyperPanel-Client](https://github.com/ArtyomMedved/HyperPanel-Client)** | Mac с чипом Apple | [β 1 · ZIP](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.1) |
+<a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.2/HyperPanel-Server-0.3.0-beta.2-Setup.exe"><img width="50%" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host-exe.png" alt="Установить сервер Windows"></a>
 
-**Первый запуск**　Запустите мастер на Windows, задайте пароль и войдите в Tailscale. Перенесите адрес из окна мастера в приложение на Mac. [Пошаговая инструкция →](https://artyommedved.github.io/HyperPanel/#windows)
+[HyperPanel-Server](https://github.com/ArtyomMedved/HyperPanel-Server)　·　[Настройка](https://artyommedved.github.io/HyperPanel/#windows)　·　[SHA-256](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.2/HyperPanel-Server-0.3.0-beta.2-Setup.exe.sha256)
 
-> Бета для тестового хоста. Сервер устанавливается только с нуля. EXE без подписи издателя, клиент без нотариализации Apple. [Права, ограничения и проверка SHA-256](https://artyommedved.github.io/HyperPanel/#trust)
+## 2. Скачайте клиент для своего компьютера
 
-## Панель в работе
+<a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.2/HyperPanel-Client-0.3.0-beta.2-Windows-x64.zip"><img width="49%" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/pc-zip.png" alt="Клиент Windows"></a> <a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip"><img width="49%" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/apple-zip.png" alt="Клиент macOS"></a>
 
-![Подключение, нагрузка, список ВМ, хранилище и создание ВМ на демоданных](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/tour.gif)
+[HyperPanel-Client](https://github.com/ArtyomMedved/HyperPanel-Client)　·　[Windows](https://artyommedved.github.io/HyperPanel/#pc)　·　[macOS](https://artyommedved.github.io/HyperPanel/#mac)　·　[Проверить загрузку](https://artyommedved.github.io/HyperPanel/#trust)
 
-[Мониторинг](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png)　 /　 [Виртуальные машины](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/vms.png)　 /　 [Хранилище](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/storage.png)　 /　 [Создание ВМ](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/new.png)
+Войдите в один аккаунт Tailscale на обоих устройствах. Скопируйте адрес из мастера установки в клиент и введите пароль панели.
+
+> Бета для тестового хоста. Сервер устанавливается с нуля. Сборки Windows без подписи издателя. У клиента macOS локальная подпись без нотариализации Apple.
+
+## Как это работает
+
+![Демонстрация клиента](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/tour.gif)
+
+[Мастер сервера](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif)　 /　 [Мониторинг](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png)　 /　 [Виртуальные машины](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/vms.png)　 /　 [Хранилище](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/storage.png)
 
 ## Что нового
 
-**Сервер β 2**　Графический мастер устанавливает недостающие зависимости, проверяет их контрольные суммы и настраивает HTTPS. [Что внутри установщика ↗](https://github.com/ArtyomMedved/HyperPanel-Server/tree/main/installer)
+**Клиент для Windows β 2**　Портативная версия с WebView2. [Скачать и прочитать об ограничениях](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.2)
 
-**Клиент β 1**　Сохранение адреса сервера и запуск SSH из карточки ВМ. [Код приложения ↗](https://github.com/ArtyomMedved/HyperPanel-Client/tree/main/src)
+**Сервер β 2**　Мастер Windows загружает недостающие зависимости и настраивает HTTPS. [Посмотреть установку](https://github.com/ArtyomMedved/HyperPanel-Server#readme)
+
+**Клиент для macOS β 1**　Подключение с Mac на Apple Silicon. [Открыть релиз](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.1)
 
 Нашли ошибку? [Напишите о сервере](https://github.com/ArtyomMedved/HyperPanel-Server/issues/new) или [о клиенте](https://github.com/ArtyomMedved/HyperPanel-Client/issues/new). Укажите версии системы и приложения. Скройте адреса и пароли на снимках.

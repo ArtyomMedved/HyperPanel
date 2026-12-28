@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HyperPanel Docs · От установки до первой ВМ</title>
-<meta name="description" content="Установка сервера Hyper-V на Windows и подключение с Mac через Tailscale.">
+<meta name="description" content="Установка сервера Hyper-V на Windows и подключение с Windows и Mac через Tailscale.">
 <link rel="stylesheet" href="style.css">
 <header><div><a href="#start" class="brand"><b>▰</b> HyperPanel <small>Docs</small></a><a href="https://github.com/ArtyomMedved/HyperPanel">GitHub ↗</a></div></header>
 <main id="start">
-<section class="hero"><div><em>БЫСТРЫЙ СТАРТ</em><h1>Ваши виртуальные машины на Mac</h1>
-<p>Windows запускает виртуальные машины. На Mac вы видите нагрузку, управляете питанием и открываете консоль.</p><a class="btn" href="#windows">Начать установку ↓</a></div>
+<section class="hero"><div><em>БЫСТРЫЙ СТАРТ</em><h1>Управляйте ВМ с Windows и Mac</h1>
+<p>Windows запускает виртуальные машины. В клиенте вы видите нагрузку, управляете питанием и открываете консоль.</p><a class="btn" href="#windows">Начать установку ↓</a></div>
 <img alt="Панель с демоданными" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png"></section>
 <div class="layout"><nav><em>В ЭТОМ РУКОВОДСТВЕ</em>
-<a href="#windows">01　Сервер Windows</a><a href="#mac">02　Клиент macOS</a><a href="#vm">03　Первая машина</a><a href="#trust">Права и проверка</a><a href="#faq">Частые вопросы</a><a href="#activity">Активность проекта</a></nav>
+<a href="#windows">01　Сервер Windows</a><a href="#pc">02　Клиент Windows</a><a href="#mac">02　Клиент macOS</a><a href="#vm">03　Первая машина</a><a href="#trust">Права и проверка</a><a href="#faq">Частые вопросы</a><a href="#activity">Активность проекта</a></nav>
 <article>
 <section id="windows"><em>01　/　НА КОМПЬЮТЕРЕ С WINDOWS</em><h2>Установите сервер</h2>
 <p>Вам понадобятся Windows 11 Pro x64 с поддержкой Hyper-V, локальный диск NTFS, права администратора и интернет. Сначала попробуйте на тестовом ПК с резервной копией.</p>
@@ -19,9 +19,16 @@
 <li>Введите новый пароль панели от 20 символов дважды. Выберите диск для папки <code>HyperPanelData</code>. Доступ к рабочему столу включайте только при необходимости.</li>
 <li>Нажмите <strong>Установить</strong>. Если мастер попросит перезагрузить ПК для включения Hyper-V, сохраните работу, перезагрузитесь и снова откройте EXE.</li>
 <li>Войдите в Tailscale через значок в области уведомлений. Если откроется страница разрешения Serve, проверьте имя устройства и подтвердите HTTPS в своей сети.</li>
-<li>Скопируйте адрес вида <code>atlas.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
+<li>Скопируйте для клиента Windows или macOS адрес вида <code>atlas.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
+<img src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif" loading="lazy" alt="Мастер HyperPanel Server на Windows">
+<section id="pc"><em>02　/　НА WINDOWS 11 X64</em><h2>Подключитесь с Windows</h2>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.2/HyperPanel-Client-0.3.0-beta.2-Windows-x64.zip">Скачать клиент Windows · ZIP ↓</a>
+<ol><li>Войдите в <a href="https://tailscale.com/download/windows">Tailscale для Windows</a> под тем же аккаунтом, что и на сервере. На компьютере с клиентом Hyper-V не требуется.</li>
+<li>Выберите «Извлечь всё». Откройте папку HyperPanel и запустите <strong>HyperPanel.exe</strong> без прав администратора. Оставьте DLL, помощник SSH и каталог ui рядом с программой.</li>
+<li>Вставьте адрес сервера и нажмите «Подключиться». Введите пароль панели. Для смены адреса откройте «Разделы → Сменить сервер».</li></ol>
+<p>Сборка без подписи издателя. Для запуска нужны .NET Framework 4.8 и <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>. Для SSH включите «Клиент OpenSSH» в дополнительных компонентах Windows.</p></section>
 <section id="mac"><em>02　/　НА MAC С ЧИПОМ APPLE</em><h2>Подключитесь к серверу</h2>
-<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip">Скачать клиент · ZIP ↓</a>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip">Скачать клиент Mac · ZIP ↓</a>
 <ol><li>Установите <a href="https://tailscale.com/download/mac">Tailscale для Mac</a>. Войдите в тот же аккаунт, что и на ПК.</li>
 <li>Распакуйте ZIP и перенесите HyperPanel в «Программы». Сборка с локальной подписью без нотариализации Apple. Если система блокирует запуск, сначала проверьте файл.</li>
 <li>Вставьте адрес, нажмите «Подключиться» и введите пароль панели. Для смены адреса выберите «Разделы → Сменить сервер».</li></ol>
