@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperPanel Docs · От установки до первой ВМ</title>
+<meta name="description" content="Установка сервера Hyper-V на Windows и подключение с Mac через Tailscale.">
+<link rel="stylesheet" href="style.css">
+<header><div><a href="#start" class="brand"><b>▰</b> HyperPanel <small>Docs</small></a><a href="https://github.com/ArtyomMedved/HyperPanel">GitHub ↗</a></div></header>
+<main id="start">
+<section class="hero"><div><em>БЫСТРЫЙ СТАРТ</em><h1>Ваши виртуальные машины на Mac</h1>
+<p>Windows запускает виртуальные машины. На Mac вы видите нагрузку, управляете питанием и открываете консоль.</p><a class="btn" href="#windows">Начать установку ↓</a></div>
+<img alt="Панель с демоданными" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png"></section>
+<div class="layout"><nav><em>В ЭТОМ РУКОВОДСТВЕ</em>
+<a href="#windows">01　Сервер Windows</a><a href="#mac">02　Клиент macOS</a><a href="#vm">03　Первая машина</a><a href="#trust">Права и проверка</a><a href="#faq">Частые вопросы</a><a href="#activity">Активность проекта</a></nav>
+<article>
+<section id="windows"><em>01　/　НА КОМПЬЮТЕРЕ С WINDOWS</em><h2>Установите сервер</h2>
+<p>Вам понадобятся Windows 11 Pro x64 с поддержкой Hyper-V, локальный диск NTFS, права администратора и интернет. Сначала попробуйте на тестовом ПК с резервной копией.</p>
+<aside>Бета для новой установки. Не запускайте поверх действующего сервера. Полная установка на чистой Windows ещё не подтверждена.</aside>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.2/HyperPanel-Server-0.3.0-beta.2-Setup.exe">Скачать мастер · EXE ↓</a>
+<ol><li>Откройте скачанный файл и проверьте запрос Windows. Мастер пока без цифровой подписи. <a href="#trust">Как проверить файл</a></li>
+<li>Введите новый пароль панели от 20 символов дважды. Выберите диск для папки <code>HyperPanelData</code>. Доступ к рабочему столу включайте только при необходимости.</li>
+<li>Нажмите <strong>Установить</strong>. Если мастер попросит перезагрузить ПК для включения Hyper-V, сохраните работу, перезагрузитесь и снова откройте EXE.</li>
+<li>Войдите в Tailscale через значок в области уведомлений. Если откроется страница разрешения Serve, проверьте имя устройства и подтвердите HTTPS в своей сети.</li>
+<li>Скопируйте адрес вида <code>atlas.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
+<section id="mac"><em>02　/　НА MAC С ЧИПОМ APPLE</em><h2>Подключитесь к серверу</h2>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip">Скачать клиент · ZIP ↓</a>
+<ol><li>Установите <a href="https://tailscale.com/download/mac">Tailscale для Mac</a>. Войдите в тот же аккаунт, что и на ПК.</li>
+<li>Распакуйте ZIP и перенесите HyperPanel в «Программы». Сборка с локальной подписью без нотариализации Apple. Если система блокирует запуск, сначала проверьте файл.</li>
+<li>Вставьте адрес, нажмите «Подключиться» и введите пароль панели. Для смены адреса выберите «Разделы → Сменить сервер».</li></ol>
+<img loading="lazy" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/start.png" alt="Ввод адреса сервера на Mac"></section>
+<section id="vm"><em>03　/　В ПАНЕЛИ</em><h2>Создайте первую машину</h2>
+<p>В разделе «Хранилище и ISO» добавьте установочный образ гостевой ОС. Откройте «Виртуальные машины → Создать ВМ». Задайте имя, выберите ресурсы, диск, виртуальную сеть и загруженный ISO. Проверьте сводку перед созданием.</p>
+<img loading="lazy" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/new.png" alt="Первый шаг создания виртуальной машины">
+<p>Запустите машину и откройте консоль для установки ОС. Для SSH в гостевой системе должен работать SSH-сервер. Используйте имя пользователя гостевой ОС с точным регистром.</p></section>
+<section id="trust"><h2>Что получает доступ к ПК</h2>
+<p>Мастер включает Hyper-V и загружает недостающие системные пакеты PowerShell 7, Node.js и Tailscale. Он сверяет SHA-256 каждого пакета перед запуском. <a href="https://github.com/ArtyomMedved/HyperPanel-Server/tree/main/installer">Код мастера и адреса загрузки ↗</a></p>
+<p>Служба HyperPanel запускается автоматически и управляет всеми ВМ хоста. Пароль панели хранится открытым текстом в папке State с ограниченными правами. Не используйте пароль Windows. Не публикуйте папку State. Дополнительный агент рабочего стола запускается при входе пользователя и позволяет управлять его сеансом.</p>
+<p>Панель использует Tailscale Serve внутри вашей сети. Не включайте Funnel и не открывайте порты в интернет. Аппаратное видео через FFmpeg в мастер не входит.</p>
+<h3>Сравните файл с релизом</h3>
+<p>Выберите скачанный EXE или ZIP. Браузер посчитает SHA-256 на этом устройстве и сверит с данными релиза GitHub. Файл остаётся на устройстве. Совпадение подтверждает целостность копии. Оно не заменяет проверку издателя или антивирус.</p>
+<input type="file" id="file" accept=".exe,.zip"><p id="result" role="status"></p></section>
+<section id="faq"><h2>Частые вопросы</h2>
+<details><summary>Мастер не нашёл Hyper-V</summary>Проверьте редакцию Windows и включённую виртуализацию в UEFI. Windows Home не поддерживается. После включения Hyper-V перезагрузитесь.</details>
+<details><summary>Уже установлен старый Node.js или PowerShell</summary>Мастер сохраняет имеющиеся установки. Для работы нужны системный Node.js 24+ и PowerShell 7.4+ в Program Files. На рабочем ПК согласуйте обновление с администратором.</details>
+<details><summary>Занят маршрут Serve или не открывается адрес</summary>Проверьте Tailscale, MagicDNS, HTTPS и владельца обоих устройств. Мастер останавливается, если обнаружит чужую настройку Serve. Не сбрасывайте её. Если служба установилась и остался шаг HTTPS, снова откройте мастер и завершите подключение.</details>
+<details><summary>Как сообщить об ошибке?</summary>Укажите версию программы, систему и шаг, на котором возникла проблема. Уберите из снимков адреса и секреты. <a href="https://github.com/ArtyomMedved/HyperPanel-Server/issues">Сервер ↗</a> · <a href="https://github.com/ArtyomMedved/HyperPanel-Client/issues">Клиент ↗</a></details></section>
+<section id="activity"><h2>Проект на GitHub</h2><p id="stats">Загружаем данные GitHub…</p><div id="chart"></div><small>Звёзды основного репозитория по дням. Учитываются пользователи, которые сохранили звезду. <a href="https://github.com/ArtyomMedved/HyperPanel/stargazers">Источник ↗</a></small></section>
+</article></div></main><script src="docs.js"></script></html>
