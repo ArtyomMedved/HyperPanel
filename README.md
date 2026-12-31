@@ -26,9 +26,13 @@
 
 ## Как это работает
 
-![Демонстрация клиента](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/tour.gif)
+![Обзор хоста, список ВМ и мастер создания машины в beta.3 на демонстрационных данных](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/tour.gif)
+
+В демонстрации использованы вымышленные машины и показатели нагрузки. Отдельные кадры можно открыть в полном размере.
 
 [Мастер сервера](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif)　 /　 [Мониторинг](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png)　 /　 [Виртуальные машины](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/vms.png)　 /　 [Хранилище](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/storage.png)
+
+[История нагрузки](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/history.png)　·　[Меню машины](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/actions.png)　·　[Выбор процессора и памяти](https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/resources.png)
 
 ## Что нового
 
