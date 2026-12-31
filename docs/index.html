@@ -13,8 +13,8 @@
 <article>
 <section id="windows"><em>01　/　НА КОМПЬЮТЕРЕ С WINDOWS</em><h2>Установите сервер</h2>
 <p>Вам понадобятся Windows 11 Pro x64 с поддержкой Hyper-V, локальный диск NTFS, права администратора и интернет. Сначала попробуйте на тестовом ПК с резервной копией.</p>
-<aside>Бета для новой установки. Не запускайте поверх действующего сервера. Полная установка на чистой Windows ещё не подтверждена.</aside>
-<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.2/HyperPanel-Server-0.3.0-beta.2-Setup.exe">Скачать мастер · EXE ↓</a>
+<aside>Для новой установки используйте EXE. На настроенном сервере он открывает управление рабочим столом. Для перехода с beta.2 сохраните резервную копию, прочитайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server#readme">инструкцию по обновлению и возврату</a> и скачайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Windows-x64.zip">ZIP обновления</a>.</aside>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Setup.exe">Скачать мастер · EXE ↓</a>
 <ol><li>Откройте скачанный файл и проверьте запрос Windows. Мастер пока без цифровой подписи. <a href="#trust">Как проверить файл</a></li>
 <li>Введите новый пароль панели от 20 символов дважды. Выберите диск для папки <code>HyperPanelData</code>. Доступ к рабочему столу включайте только при необходимости.</li>
 <li>Нажмите <strong>Установить</strong>. Если мастер попросит перезагрузить ПК для включения Hyper-V, сохраните работу, перезагрузитесь и снова откройте EXE.</li>
@@ -22,13 +22,13 @@
 <li>Скопируйте для клиента Windows или macOS адрес вида <code>atlas.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
 <img src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif" loading="lazy" alt="Мастер HyperPanel Server на Windows">
 <section id="pc"><em>02　/　НА WINDOWS 11 X64</em><h2>Подключитесь с Windows</h2>
-<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.2/HyperPanel-Client-0.3.0-beta.2-Windows-x64.zip">Скачать клиент Windows · ZIP ↓</a>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-Windows-x64.zip">Скачать клиент Windows · ZIP ↓</a>
 <ol><li>Войдите в <a href="https://tailscale.com/download/windows">Tailscale для Windows</a> под тем же аккаунтом, что и на сервере. На компьютере с клиентом Hyper-V не требуется.</li>
 <li>Выберите «Извлечь всё». Откройте папку HyperPanel и запустите <strong>HyperPanel.exe</strong> без прав администратора. Оставьте DLL, помощник SSH и каталог ui рядом с программой.</li>
-<li>Вставьте адрес сервера и нажмите «Подключиться». Введите пароль панели. Для смены адреса откройте «Разделы → Сменить сервер».</li></ol>
+<li>Вставьте адрес сервера и нажмите «Подключиться». Сверьте имя сервера в заголовке окна и введите пароль панели. Если связь прервалась, восстановите её и нажмите «Повторить». Для смены адреса откройте «Разделы → Сменить сервер».</li></ol>
 <p>Сборка без подписи издателя. Для запуска нужны .NET Framework 4.8 и <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>. Для SSH включите «Клиент OpenSSH» в дополнительных компонентах Windows.</p></section>
 <section id="mac"><em>02　/　НА MAC С ЧИПОМ APPLE</em><h2>Подключитесь к серверу</h2>
-<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.1/HyperPanel-Client-0.3.0-beta.1-macOS-arm64.zip">Скачать клиент Mac · ZIP ↓</a>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-macOS-arm64.zip">Скачать клиент Mac · ZIP ↓</a>
 <ol><li>Установите <a href="https://tailscale.com/download/mac">Tailscale для Mac</a>. Войдите в тот же аккаунт, что и на ПК.</li>
 <li>Распакуйте ZIP и перенесите HyperPanel в «Программы». Сборка с локальной подписью без нотариализации Apple. Если система блокирует запуск, сначала проверьте файл.</li>
 <li>Вставьте адрес, нажмите «Подключиться» и введите пароль панели. Для смены адреса выберите «Разделы → Сменить сервер».</li></ol>
