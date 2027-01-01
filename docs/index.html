@@ -9,12 +9,22 @@
 <p>Windows запускает виртуальные машины. В клиенте вы видите нагрузку, управляете питанием и открываете консоль.</p><a class="btn" href="#windows">Начать установку ↓</a></div>
 <img alt="Панель с демоданными" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/host.png"></section>
 <div class="layout"><nav><em>В ЭТОМ РУКОВОДСТВЕ</em>
-<a href="#windows">01　Сервер Windows</a><a href="#pc">02　Клиент Windows</a><a href="#mac">02　Клиент macOS</a><a href="#vm">03　Первая машина</a><a href="#trust">Права и проверка</a><a href="#faq">Частые вопросы</a><a href="#activity">Активность проекта</a></nav>
+<a href="#downloads">Выбор загрузки</a><a href="#windows">01　Сервер Windows</a><a href="#pc">02　Клиент Windows</a><a href="#mac">02　Клиент macOS</a><a href="#vm">03　Первая машина</a><a href="#trust">Права и проверка</a><a href="#faq">Частые вопросы</a><a href="#activity">Активность проекта</a></nav>
 <article>
+<section id="downloads"><em>ПЕРЕД НАЧАЛОМ</em><h2>Что скачать для вашего устройства</h2>
+<table>
+<thead><tr><th>Устройство</th><th>Что скачать</th><th>Версия</th></tr></thead>
+<tbody>
+<tr><td>ПК с Windows 11 Pro x64 для виртуальных машин</td><td>Сервер: <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Setup.exe">Setup.exe</a> для новой установки · <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Windows-x64.zip">ZIP</a> для обновления с beta.2</td><td>Server 0.3.0-beta.3.1</td></tr>
+<tr><td>Компьютер управления на Windows 11 x64</td><td><a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-Windows-x64.zip">Клиент Windows x64 · ZIP</a></td><td>Client 0.3.0-beta.3</td></tr>
+<tr><td>Mac с чипом Apple Silicon</td><td><a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-macOS-arm64.zip">Клиент macOS arm64 · ZIP</a></td><td>Client 0.3.0-beta.3</td></tr>
+</tbody>
+</table>
+<p>Версии сервера и клиента публикуются отдельно: в руководстве сервер — 0.3.0-beta.3.1, клиенты — 0.3.0-beta.3. SHA-256 смотрите в <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases">релизах сервера</a> и <a href="https://github.com/ArtyomMedved/HyperPanel-Client/releases">клиента</a>.</p></section>
 <section id="windows"><em>01　/　НА КОМПЬЮТЕРЕ С WINDOWS</em><h2>Установите сервер</h2>
 <p>Вам понадобятся Windows 11 Pro x64 с поддержкой Hyper-V, локальный диск NTFS, права администратора и интернет. Сначала попробуйте на тестовом ПК с резервной копией.</p>
-<aside>Для новой установки используйте EXE. На настроенном сервере он открывает управление рабочим столом. Для перехода с beta.2 сохраните резервную копию, прочитайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server#readme">инструкцию по обновлению и возврату</a> и скачайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Windows-x64.zip">ZIP обновления</a>.</aside>
-<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Setup.exe">Скачать мастер · EXE ↓</a>
+<aside>Для новой установки используйте EXE. На настроенном сервере он открывает управление рабочим столом. Для перехода с beta.2 сохраните резервную копию, прочитайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server#readme">инструкцию по обновлению и возврату</a> и скачайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Windows-x64.zip">ZIP обновления</a>.</aside>
+<a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Setup.exe">Скачать мастер · EXE ↓</a>
 <ol><li>Откройте скачанный файл и проверьте запрос Windows. Мастер пока без цифровой подписи. <a href="#trust">Как проверить файл</a></li>
 <li>Если мастер предложит включить Hyper-V, включите компонент, перезагрузите ПК и снова откройте мастер.</li>
 <li>Введите новый пароль панели от 20 символов дважды. Выберите диск для папки <code>HyperPanelData</code>. Доступ к рабочему столу включайте только при необходимости.</li>

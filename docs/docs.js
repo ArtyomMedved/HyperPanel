@@ -14,11 +14,10 @@ byId('file').onchange=async e=>{
   try{
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')
     const exe=/\.exe$/i.test(file.name)
-    const tags=exe?['Server:3','Server:2']:['Server:3','Client:3','Client:2','Client:1']
-    const results=await Promise.allSettled(tags.map(tag=>{
-      const [product,beta]=tag.split(':')
-      return data('-'+product+'/releases/tags/v0.3.0-beta.'+beta)
-    }))
+    const releases=exe
+      ?['-Server/releases/tags/v0.3.0-beta.3.1','-Server/releases/tags/v0.3.0-beta.3','-Server/releases/tags/v0.3.0-beta.2']
+      :['-Server/releases/tags/v0.3.0-beta.3.1','-Server/releases/tags/v0.3.0-beta.3','-Server/releases/tags/v0.3.0-beta.2','-Client/releases/tags/v0.3.0-beta.3','-Client/releases/tags/v0.3.0-beta.2','-Client/releases/tags/v0.3.0-beta.1']
+    const results=await Promise.allSettled(releases.map(path=>data(path)))
     if(file!==e.target.files[0])return
     const assets=results.flatMap(r=>r.status==='fulfilled'?r.value.assets:[])
       .filter(a=>a.name.endsWith(exe?'.exe':'.zip'))
