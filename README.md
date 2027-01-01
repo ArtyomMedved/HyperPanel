@@ -6,13 +6,23 @@
 
 Создайте виртуальную машину на ПК с Hyper-V и управляйте ею с Windows или Mac через Tailscale.
 
+## Что скачать
+
+| Устройство | Что скачать | Версия |
+| --- | --- | --- |
+| ПК с Windows 11 Pro x64 для виртуальных машин | Сервер: [Setup.exe — новая установка](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Setup.exe) · [ZIP — обновление с beta.2](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Windows-x64.zip) | Server 0.3.0-beta.3.1 |
+| Компьютер управления на Windows 11 x64 | [Клиент Windows x64 · ZIP](https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-Windows-x64.zip) | Client 0.3.0-beta.3 |
+| Mac с чипом Apple Silicon | [Клиент macOS arm64 · ZIP](https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-macOS-arm64.zip) | Client 0.3.0-beta.3 |
+
+Версии сервера и клиента публикуются отдельно: в этом руководстве сервер — 0.3.0-beta.3.1, клиенты — 0.3.0-beta.3. SHA-256 смотрите на страницах [релизов сервера](https://github.com/ArtyomMedved/HyperPanel-Server/releases) и [клиента](https://github.com/ArtyomMedved/HyperPanel-Client/releases).
+
 ## 1. Установите сервер на ПК с Hyper-V
 
-<a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Setup.exe"><img width="50%" src="media/host-exe.png" alt="Установить сервер Windows"></a>
+<a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Setup.exe"><img width="50%" src="media/host-exe.png" alt="Установить сервер Windows"></a>
 
-[HyperPanel-Server](https://github.com/ArtyomMedved/HyperPanel-Server)　·　[Настройка](https://artyommedved.github.io/HyperPanel/#windows)　·　[SHA-256](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Setup.exe.sha256)
+[HyperPanel-Server](https://github.com/ArtyomMedved/HyperPanel-Server)　·　[Настройка](https://artyommedved.github.io/HyperPanel/#windows)　·　[SHA-256](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Setup.exe.sha256)
 
-[ZIP обновления с beta.2](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Windows-x64.zip) · [SHA-256 архива](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Windows-x64.zip.sha256) · [Порядок обновления и возврата](https://github.com/ArtyomMedved/HyperPanel-Server#readme)
+[ZIP обновления с beta.2](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Windows-x64.zip) · [SHA-256 архива](https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3.1/HyperPanel-Server-0.3.0-beta.3.1-Windows-x64.zip.sha256) · [Порядок обновления и возврата](https://github.com/ArtyomMedved/HyperPanel-Server#readme)
 
 ## 2. Скачайте клиент для своего компьютера
 
@@ -42,7 +52,7 @@
 
 **Клиент для Windows β 3**　Портативная версия с WebView2. [Скачать и прочитать об ограничениях](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.3)
 
-**Сервер β 3**　Мастер Windows загружает недостающие зависимости и настраивает HTTPS. [Посмотреть установку](https://github.com/ArtyomMedved/HyperPanel-Server#readme)
+**Сервер β 3.1**　Исправления агента рабочего стола и `uninstall.exe`. [Открыть релиз](https://github.com/ArtyomMedved/HyperPanel-Server/releases/tag/v0.3.0-beta.3.1) · [Установка](https://github.com/ArtyomMedved/HyperPanel-Server#readme)
 
 **Клиент для macOS β 3**　Подключение с Mac на Apple Silicon. [Открыть релиз](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.3)
 
