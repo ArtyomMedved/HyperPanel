@@ -16,11 +16,15 @@
 <aside>Для новой установки используйте EXE. На настроенном сервере он открывает управление рабочим столом. Для перехода с beta.2 сохраните резервную копию, прочитайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server#readme">инструкцию по обновлению и возврату</a> и скачайте <a href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Windows-x64.zip">ZIP обновления</a>.</aside>
 <a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Server/releases/download/v0.3.0-beta.3/HyperPanel-Server-0.3.0-beta.3-Setup.exe">Скачать мастер · EXE ↓</a>
 <ol><li>Откройте скачанный файл и проверьте запрос Windows. Мастер пока без цифровой подписи. <a href="#trust">Как проверить файл</a></li>
+<li>Если мастер предложит включить Hyper-V, включите компонент, перезагрузите ПК и снова откройте мастер.</li>
 <li>Введите новый пароль панели от 20 символов дважды. Выберите диск для папки <code>HyperPanelData</code>. Доступ к рабочему столу включайте только при необходимости.</li>
-<li>Нажмите <strong>Установить</strong>. Если мастер попросит перезагрузить ПК для включения Hyper-V, сохраните работу, перезагрузитесь и снова откройте EXE.</li>
+<li>Нажмите <strong>Установить</strong>.</li>
 <li>Войдите в Tailscale через значок в области уведомлений. Если откроется страница разрешения Serve, проверьте имя устройства и подтвердите HTTPS в своей сети.</li>
-<li>Скопируйте для клиента Windows или macOS адрес вида <code>atlas.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
-<img src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif" loading="lazy" alt="Мастер HyperPanel Server на Windows">
+<li>Скопируйте для клиента Windows или macOS адрес вида <code>studio.example.ts.net</code> из окна мастера. Не отправляйте его и пароль в открытые обсуждения.</li></ol></section>
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-02.png">
+<img src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/setup-guide.gif" loading="lazy" alt="Проверка Hyper-V, пароль, выбор диска и доступ к рабочему столу в beta.3">
+</picture>
 <section id="pc"><em>02　/　НА WINDOWS 11 X64</em><h2>Подключитесь с Windows</h2>
 <a class="btn" href="https://github.com/ArtyomMedved/HyperPanel-Client/releases/download/v0.3.0-beta.3/HyperPanel-Client-0.3.0-beta.3-Windows-x64.zip">Скачать клиент Windows · ZIP ↓</a>
 <ol><li>Войдите в <a href="https://tailscale.com/download/windows">Tailscale для Windows</a> под тем же аккаунтом, что и на сервере. На компьютере с клиентом Hyper-V не требуется.</li>
@@ -34,7 +38,7 @@
 <li>Вставьте адрес, нажмите «Подключиться» и введите пароль панели. Для смены адреса выберите «Разделы → Сменить сервер».</li></ol>
 <img loading="lazy" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/start.png" alt="Ввод адреса сервера на Mac"></section>
 <section id="vm"><em>03　/　В ПАНЕЛИ</em><h2>Создайте первую машину</h2>
-<p>В разделе «Хранилище и ISO» добавьте установочный образ гостевой ОС. Откройте «Виртуальные машины → Создать ВМ». Задайте имя, выберите ресурсы, диск, виртуальную сеть и загруженный ISO. Проверьте сводку перед созданием.</p>
+<p>В разделе «Хранилище и ISO» добавьте установочный образ гостевой ОС. Откройте «Виртуальные машины → Создать ВМ». Задайте имя, выберите ресурсы, диск, виртуальную сеть и загруженный ISO. На шаге <a href="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/resources.png">«Процессор и память»</a> проверьте доступные пределы. Перед созданием просмотрите сводку.</p>
 <img loading="lazy" src="https://raw.githubusercontent.com/ArtyomMedved/HyperPanel/main/media/new.png" alt="Первый шаг создания виртуальной машины">
 <p>Запустите машину и откройте консоль для установки ОС. Для SSH в гостевой системе должен работать SSH-сервер. Используйте имя пользователя гостевой ОС с точным регистром.</p></section>
 <section id="trust"><h2>Что получает доступ к ПК</h2>
