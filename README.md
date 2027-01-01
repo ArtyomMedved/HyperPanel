@@ -47,3 +47,8 @@
 **Клиент для macOS β 3**　Подключение с Mac на Apple Silicon. [Открыть релиз](https://github.com/ArtyomMedved/HyperPanel-Client/releases/tag/v0.3.0-beta.3)
 
 Нашли ошибку? [Напишите о сервере](https://github.com/ArtyomMedved/HyperPanel-Server/issues/new) или [о клиенте](https://github.com/ArtyomMedved/HyperPanel-Client/issues/new). Укажите версии системы и приложения. Скройте адреса и пароли на снимках.
+
+## Команда HyperPanel
+
+- [ArtyomMedved](https://github.com/ArtyomMedved) — руководитель проекта, тестирование и оформление.
+- [susan-martinez624](https://github.com/susan-martinez624) и [quartz-kestrel](https://github.com/quartz-kestrel) — разработчики.
